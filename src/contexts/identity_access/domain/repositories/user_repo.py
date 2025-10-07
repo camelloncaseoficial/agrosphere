@@ -1,0 +1,9 @@
+from typing import Protocol, Optional
+from ..entities.user import User
+from ..value_objects.user_id import UserId
+from ..value_objects.email import Email
+
+class UserRepository(Protocol):
+    def add(self, user: User) -> None: ...
+    def get(self, user_id: UserId) -> Optional[User]: ...
+    def get_by_email(self, email: Email) -> Optional[User]: ...
